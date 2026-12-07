@@ -3,49 +3,720 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini Ilova</title>
+  <title>Multilevel Reading Mock (1–35)</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #f3f5f9);
+      --card: var(--tg-theme-secondary-bg-color, #ffffff);
+      --text: var(--tg-theme-text-color, #0f172a);
+      --hint: var(--tg-theme-hint-color, #64748b);
+      --btn: var(--tg-theme-button-color, #2481cc);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+      --border: rgba(100, 116, 139, 0.22);
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
-      font-family: sans-serif;
-      background: var(--tg-theme-bg-color, #ffffff);
-      color: var(--tg-theme-text-color, #000000);
-      padding: 20px;
-      text-align: center;
-    }
-    .box {
-      background: var(--tg-theme-secondary-bg-color, #f0f2f5);
-      padding: 20px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
-    button {
-      width: 100%;
+      background: var(--bg);
+      color: var(--text);
       padding: 14px;
+      padding-bottom: 36px;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(36, 129, 204, 0.14);
+      color: var(--btn);
+    }
+
+    .sub-info {
+      font-size: 13px;
+      color: var(--hint);
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .small-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .small-btn.active {
+      background: rgba(36, 129, 204, 0.14);
+      border-color: var(--btn);
+      color: var(--btn);
+    }
+
+    .q-map {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .q-dot {
+      padding: 6px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .q-dot.answered {
+      background: rgba(36, 129, 204, 0.16);
+      border-color: var(--btn);
+      color: var(--btn);
+    }
+
+    .q-dot.current {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .passage-box {
+      background: rgba(100, 116, 139, 0.08);
+      border-left: 4px solid var(--btn);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+      white-space: pre-line;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .passage-title {
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .q-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .opt-btn.selected {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+      font-weight: 600;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--btn);
+    }
+
+    .nav-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 14px;
       border: none;
       border-radius: 12px;
-      font-size: 16px;
-      font-weight: bold;
-      background: var(--tg-theme-button-color, #2481cc);
-      color: var(--tg-theme-button-text-color, #ffffff);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--btn);
+      color: var(--btn-text);
+    }
+
+    .btn-secondary {
+      background: rgba(100, 116, 139, 0.14);
+      color: var(--text);
+    }
+
+    .score-box {
+      text-align: center;
+      padding: 10px 0 18px;
+    }
+
+    .score-big {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--btn);
+      margin: 6px 0;
+    }
+
+    .review-card {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .ok {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .bad {
+      color: var(--danger);
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h2 id="title">Salom!</h2>
-    <p>Sayt muvaffaqiyatli ishga tushdi.</p>
+  <div class="app">
+    <div class="header-card">
+      <div class="header-top">
+        <span class="badge" id="partBadge">PART 1</span>
+        <span class="sub-info" id="progressLabel">Savol 1 / 35</span>
+      </div>
+      <div class="sub-info" id="userInfo">Multilevel Reading Mock — 35 ta savol</div>
+
+      <div class="controls-row">
+        <button class="small-btn" id="shuffleBtn" type="button">Savollarni aralashtirish</button>
+        <button class="small-btn" id="finishTopBtn" type="button">Testni yakunlash</button>
+        <button class="small-btn" id="resetBtn" type="button">Tozalash</button>
+      </div>
+
+      <div class="q-map" id="qMap"></div>
+    </div>
+
+    <div class="card" id="questionCard">
+      <div id="passageContainer"></div>
+      <div class="q-title" id="questionTitle"></div>
+      <div id="answerArea"></div>
+
+      <div class="nav-btns">
+        <button class="btn btn-secondary" id="prevBtn" type="button">Oldingi</button>
+        <button class="btn btn-primary" id="nextBtn" type="button">Keyingi</button>
+      </div>
+    </div>
+
+    <div class="card" id="resultCard" style="display: none;">
+      <div class="score-box">
+        <h2>Test yakuni</h2>
+        <div class="score-big" id="scoreBig">0 / 35</div>
+        <div class="sub-info" id="scoreComment"></div>
+      </div>
+      <div id="reviewContainer"></div>
+      <button class="btn btn-primary" id="retryBtn" type="button" style="margin-top: 12px;">Qayta boshlash</button>
+    </div>
   </div>
-  <button onclick="alert('Tugma ishladi!')">Sinab ko‘rish</button>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
-    if (tg.initDataUnsafe?.user) {
-      document.getElementById("title").textContent =
-        "Salom, " + tg.initDataUnsafe.user.first_name + "!";
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const u = tg.initDataUnsafe?.user;
+      if (u?.first_name) {
+        document.getElementById("userInfo").textContent = `${u.first_name} — Multilevel Reading Mock (35 ta savol)`;
+      }
     }
+
+    const PASSAGES = {
+      p1: {
+        title: "PART 1 — Icebergs",
+        text: `Icebergs are enormous blocks of frozen freshwater (1) that break away from glaciers or floating ice shelves and drift out into the open sea. This process is known as calving, and it happens when the front edge of a glacier grows so long and heavy that a huge slab of ice finally cracks off under its own weight. Most icebergs form in the cold seas around the (2) and Antarctica, where massive rivers of ice slowly push down towards the coastline before breaking apart; the Arctic in particular produces thousands of icebergs every single year. Although an iceberg can look enormous above the waves, only around one tenth of its bulk is actually visible on the (3), since the remaining nine tenths sits hidden below the surface, out of sight. Once free, an iceberg rarely stays in one place for long. Ocean (4) together with wind and tides, slowly carry it far from the coast where it formed, and these same currents can push a single iceberg thousands of kilometres across open water. Over time, as it drifts into warmer (5), the ice begins to melt both from below and from the sides, and warmer water gradually wears the berg down until little of it remains. As it melts, an iceberg can become unstable and suddenly roll over, creating a genuine (6) for any vessel sailing too close; sailors have long known this danger and given icebergs a very wide berth. Because a single iceberg can weigh several million tonnes, even a glancing collision can cause catastrophic (7) to a ship's hull, and it was exactly this kind of damage that sank the passenger liner Titanic in 1912. To reduce the risk today, modern shipping lanes are monitored using (8) instruments in orbit that track the size, shape and position of drifting ice. Warnings from these satellites are then sent out to (9) travelling through affected waters, and ships change course whenever a dangerous berg is reported nearby. Despite these precautions, icebergs remain one of the most unpredictable hazards faced by anyone crossing the cold, open (10), and the polar ocean will likely keep producing new icebergs for as long as its glaciers continue to flow.`
+      },
+      p2: {
+        title: "PART 2 — Travel Insurance Plans (A–J)",
+        text: `A) Backpacker Basic: Budget cover for solo travellers under 30, including lost luggage and emergency medical care, with no cover for adventure sports.
+B) Family Voyage Plan: Covers up to two adults and three children under 18 on the same policy, with a 24-hour family helpline.
+C) Senior Traveller Cover: Designed for travellers aged 66-80, with higher medical cover for pre-existing conditions and no age-related surcharge.
+D) Adventure Sports Extra: Add-on cover for scuba diving, skiing, and mountain trekking, required for any activity above 3,000 metres.
+E) Cruise Passenger Plan: Specifically covers missed port departures, cabin confinement due to illness, and cancelled shore excursions.
+F) Business Travel Cover: For frequent business trips, includes cover for lost laptops, cancelled meetings, and multi-trip annual cover.
+G) Annual Multi-Trip Policy: Unlimited trips within one year, each up to 31 days, ideal for people who travel several times a year.
+H) Pet Owner's Travel Plan: Covers cattery and kennel fees if your return flight is delayed, plus emergency vet visits back home.
+I) Winter Sports Plan: Covers ski equipment, piste closure, and avalanche-related delays, valid at resorts above 1,000 metres.
+J) Student Gap Year Cover: Long-stay cover for students travelling for up to 12 months, including cover for a laptop and course fees if the trip is cut short.`
+      },
+      p3: {
+        title: "PART 3 — The Longitude Problem",
+        text: `Headings:
+A) A disaster that forced a nation to act
+B) An astronomer's rival solution favoured by the establishment
+C) A self-taught craftsman's lifelong obsession
+D) A monarch intervenes on the inventor's behalf
+E) A prize designed to end centuries of guesswork
+F) A legacy that reshaped global navigation
+G) A modern satellite system replaces the chronometer
+H) A dispute over unclaimed prize money
+
+Paragraph I: For centuries, sailors could calculate their latitude, how far north or south they were, fairly accurately by measuring the angle of the sun or stars above the horizon. Longitude, however, their position east or west, remained maddeningly elusive, since it depended on precisely knowing the time at a fixed reference point compared with local time on board. Ships regularly drifted hundreds of kilometres off course, sometimes with catastrophic consequences. In 1707, a British naval squadron misjudged its position in fog off the Scilly Isles, and four warships ran aground, killing roughly fourteen hundred sailors in a single night. The tragedy shook the nation and demanded a solution.
+
+Paragraph II: Seven years later, in 1714, the British Parliament passed the Longitude Act, establishing a Board of Longitude and offering a prize of twenty thousand pounds, a genuinely enormous sum at the time, to anyone who could devise a practical method of determining longitude at sea to within half a degree. The reward was calibrated to reflect the scale of the problem: centuries of guesswork, shipwrecks, and squandered cargo had convinced the government that only a substantial incentive would attract a workable solution from the era's brightest minds.
+
+Paragraph III: Most of the scientific establishment assumed the answer would come from astronomy. Prominent astronomers championed the lunar distance method, which involved measuring the angle between the moon and particular stars and consulting complex tables to calculate the time, and therefore the longitude. This approach required expensive instruments, extensive training, and lengthy calculations that were impractical for an ordinary ship's crew in rough seas. Nevertheless, it enjoyed the backing of the astronomical elite, who were deeply sceptical that a mechanical device could ever survive the pitching, temperature swings, and dampness of a long sea voyage.
+
+Paragraph IV: John Harrison, a carpenter with no formal scientific training, disagreed entirely. Convinced that an accurate clock was the real answer, he devoted much of his working life to building a marine timekeeper precise enough to withstand a ship's motion without losing more than a few seconds a day. Over more than three decades he produced a succession of increasingly refined instruments, known simply as H1, H2, H3, and finally H4, a device barely larger than a large pocket watch that outperformed anything the astronomers could offer during rigorous sea trials.
+
+Paragraph V: Despite Harrison's remarkable results, the Board of Longitude, heavily influenced by the astronomer Nevil Maskelyne, repeatedly delayed recognising his achievement and withheld the full prize, insisting on ever more exacting trials. Frustrated after decades of obstruction, an elderly Harrison eventually appealed directly to King George III, who personally tested the timekeeper and was so impressed that he pressed Parliament to intervene. Only after royal pressure did Harrison finally receive a payment comparable to the original prize, decades after he had first proven his device worked.
+
+Paragraph VI: Harrison's chronometer transformed maritime navigation, allowing ships to fix their position with a precision previously unimaginable and dramatically reducing the number of vessels lost at sea. Within a few decades, chronometers based on his design became standard equipment on merchant and naval ships alike, accelerating global trade and exploration. His painstaking, decades-long pursuit of accuracy is now widely regarded as one of the most significant, if initially unrewarded, achievements in the history of navigation.`
+      },
+      p4: {
+        title: "PART 4 — The Invention of the Shipping Container",
+        text: `For most of maritime history, loading and unloading a cargo ship was a slow, labour-intensive, and often chaotic process. Dockworkers carried individual sacks, barrels, and crates onto ships by hand, a method known as break-bulk shipping, and a single vessel might spend longer sitting in port being loaded than it did actually at sea. Cargo was also highly vulnerable to theft and damage during this repeated handling, and delays were common whenever weather or a shortage of dockworkers slowed the process further.
+
+Malcolm McLean, an American entrepreneur who had built a successful trucking company, believed there had to be a better way. Rather than unloading individual items from a truck onto a ship, he reasoned, why not simply lift the entire, sealed container straight onto the vessel? In 1956, McLean refitted an old oil tanker named the Ideal-X and loaded it with fifty-eight standardised steel containers before sending it from Newark to Houston, a voyage now widely regarded as the birth of modern container shipping.
+
+The idea did not win immediate approval. Established shipping companies were sceptical that the approach could scale beyond a single experimental voyage, and dockworkers' unions, fearing that fewer labourers would be needed to load ships full of sealed containers, were often openly hostile to the new system. A further obstacle was the total absence of any agreed container size, meaning that a box built for one shipping line frequently could not be handled by another company's cranes or trucks.
+
+This changed during the 1960s and 1970s, when international bodies established standard container dimensions, most notably the twenty-foot and forty-foot steel boxes still used today. Once cranes, ships, trucks, and trains around the world were built to handle these uniform sizes, a single container could travel seamlessly from a factory to a truck, onto a ship, and finally onto a train, without its contents ever being touched by hand along the way.
+
+The consequences of this simple idea proved enormous. Shipping costs fell dramatically, port turnaround times shrank from days to hours, and manufacturers discovered they could produce goods far from their eventual customers and still ship them profitably around the world. Container shipping is now credited with accelerating globalisation more than almost any other single innovation, and the anonymous steel box, stacked by the thousand on enormous container ships, remains one of the least celebrated yet most transformative inventions of the modern age.`
+      },
+      p5: {
+        title: "PART 5 — The Sargasso Sea",
+        text: `The Sargasso Sea occupies a unique place among the world's seas: unlike every other sea on Earth, it has no coastline at all. Rather than being bordered by land, it is enclosed entirely by four powerful ocean currents, the Gulf Stream, the North Atlantic Current, the Canary Current, and the North Equatorial Current, which together form a vast, slowly rotating loop known as the North Atlantic Gyre. Within this loop, the water is unusually still and clear, a stark contrast to the turbulent currents that surround it, and this stillness left many old sailing ships becalmed for days or even weeks with no wind to fill their sails.
+
+The sea takes its name from Sargassum, a genus of brown seaweed that floats freely across the surface in vast tangled mats rather than attaching itself to the seabed. Each strand is kept afloat by tiny gas-filled bladders, giving the seaweed enough buoyancy to drift for thousands of kilometres. These floating mats form an entire floating ecosystem, sheltering creatures found nowhere else on the planet, including camouflaged crabs, shrimp, and the peculiar Sargassum fish, whose mottled skin allows it to vanish almost completely among the fronds.
+
+Remarkably, the Sargasso Sea also plays a central role in the life cycle of two entirely different eel species. Both the European eel and the American eel are believed to migrate thousands of kilometres from rivers and coastlines to spawn somewhere within its waters, after which the adults are thought to die. Despite decades of research, scientists have never directly observed eels spawning in the wild, and precisely how, when, and where this remarkable journey concludes remains one of the enduring mysteries of marine biology.
+
+The sea's eerie stillness has also fuelled long-standing folklore, and it is sometimes loosely associated in popular culture with the supposed dangers of the nearby Bermuda Triangle. Most scientists dismiss any genuine connection as coincidence, insisting that the calm waters pose no real threat to modern vessels. Nevertheless, this same stillness has become a growing environmental concern, since the gently circulating currents now trap enormous quantities of floating plastic debris alongside the natural seaweed, threatening the delicate ecosystem the Sargasso Sea has sheltered for millennia.`
+      }
+    };
+
+    const BASE_QUESTIONS = [
+      // PART 1 (1-10)
+      { id: 1, part: "PART 1", passageKey: "p1", type: "text", q: "1. Gap (1): Icebergs are enormous blocks of frozen freshwater ______ that break away from glaciers...", answer: ["ice"] },
+      { id: 2, part: "PART 1", passageKey: "p1", type: "text", q: "2. Gap (2): Most icebergs form in the cold seas around the ______ and Antarctica...", answer: ["arctic"] },
+      { id: 3, part: "PART 1", passageKey: "p1", type: "text", q: "3. Gap (3): ...only around one tenth of its bulk is actually visible on the ______...", answer: ["surface"] },
+      { id: 4, part: "PART 1", passageKey: "p1", type: "text", q: "4. Gap (4): Ocean ______ together with wind and tides, slowly carry it far from the coast...", answer: ["currents"] },
+      { id: 5, part: "PART 1", passageKey: "p1", type: "text", q: "5. Gap (5): ...as it drifts into warmer ______, the ice begins to melt...", answer: ["water"] },
+      { id: 6, part: "PART 1", passageKey: "p1", type: "text", q: "6. Gap (6): ...creating a genuine ______ for any vessel sailing too close...", answer: ["danger"] },
+      { id: 7, part: "PART 1", passageKey: "p1", type: "text", q: "7. Gap (7): ...even a glancing collision can cause catastrophic ______ to a ship's hull...", answer: ["damage"] },
+      { id: 8, part: "PART 1", passageKey: "p1", type: "text", q: "8. Gap (8): ...modern shipping lanes are monitored using ______ instruments in orbit...", answer: ["satellites"] },
+      { id: 9, part: "PART 1", passageKey: "p1", type: "text", q: "9. Gap (9): Warnings from these satellites are then sent out to ______ travelling through affected waters...", answer: ["ships"] },
+      { id: 10, part: "PART 1", passageKey: "p1", type: "text", q: "10. Gap (10): ...anyone crossing the cold, open ______...", answer: ["ocean"] },
+
+      // PART 2 (11-18)
+      { id: 11, part: "PART 2", passageKey: "p2", type: "mcq", q: "11. You're going on a two-week cruise and want cover in case you're confined to your cabin if you fall ill.", options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], answer: "E" },
+      { id: 12, part: "PART 2", passageKey: "p2", type: "mcq", q: "12. You're planning several short trips abroad this year for work and want one policy that also covers laptop theft.", options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], answer: "F" },
+      { id: 13, part: "PART 2", passageKey: "p2", type: "mcq", q: "13. You're 70 years old and need cover for a medical condition you already have.", options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], answer: "C" },
+      { id: 14, part: "PART 2", passageKey: "p2", type: "mcq", q: "14. You're going backpacking alone for a month on a tight budget and don't plan on doing any extreme sports.", options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], answer: "A" },
+      { id: 15, part: "PART 2", passageKey: "p2", type: "mcq", q: "15. You're going skiing and want cover in case the slopes close due to a lack of snow.", options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], answer: "I" },
+      { id: 16, part: "PART 2", passageKey: "p2", type: "mcq", q: "16. You're taking your two children and your partner on holiday and want one plan for the whole family.", options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], answer: "B" },
+      { id: 17, part: "PART 2", passageKey: "p2", type: "mcq", q: "17. You're leaving your dog at a kennel while you travel and want cover if your flight home is delayed.", options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], answer: "H" },
+      { id: 18, part: "PART 2", passageKey: "p2", type: "mcq", q: "18. You're planning to go scuba diving and mountain trekking on the same trip.", options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], answer: "D" },
+
+      // PART 3 (19-24)
+      { id: 19, part: "PART 3", passageKey: "p3", type: "mcq", q: "19. Paragraph I — Choose the correct heading (A–H):", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "A" },
+      { id: 20, part: "PART 3", passageKey: "p3", type: "mcq", q: "20. Paragraph II — Choose the correct heading (A–H):", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "E" },
+      { id: 21, part: "PART 3", passageKey: "p3", type: "mcq", q: "21. Paragraph III — Choose the correct heading (A–H):", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "B" },
+      { id: 22, part: "PART 3", passageKey: "p3", type: "mcq", q: "22. Paragraph IV — Choose the correct heading (A–H):", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "C" },
+      { id: 23, part: "PART 3", passageKey: "p3", type: "mcq", q: "23. Paragraph V — Choose the correct heading (A–H):", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "D" },
+      { id: 24, part: "PART 3", passageKey: "p3", type: "mcq", q: "24. Paragraph VI — Choose the correct heading (A–H):", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "F" },
+
+      // PART 4 (25-31)
+      {
+        id: 25, part: "PART 4", passageKey: "p4", type: "mcq",
+        q: "25. Before containerisation, what was a major disadvantage of loading cargo piece by piece?",
+        options: [
+          "A) It required no dockworkers",
+          "B) Ships often spent as long in port as at sea",
+          "C) It made cargo cheaper to insure",
+          "D) It only worked for perishable goods"
+        ],
+        answer: "B"
+      },
+      {
+        id: 26, part: "PART 4", passageKey: "p4", type: "mcq",
+        q: "26. What was significant about the Ideal-X voyage in 1956?",
+        options: [
+          "A) It carried the first standardised shipping containers by sea",
+          "B) It was the fastest ship of its era",
+          "C) It introduced refrigerated cargo",
+          "D) It was the first ship built specifically for oil"
+        ],
+        answer: "A"
+      },
+      {
+        id: 27, part: "PART 4", passageKey: "p4", type: "mcq",
+        q: "27. How did dockworkers' unions initially react to containerisation?",
+        options: [
+          "A) They welcomed it enthusiastically",
+          "B) They were largely indifferent",
+          "C) They were hostile, fearing job losses",
+          "D) They demanded higher container fees"
+        ],
+        answer: "C"
+      },
+      {
+        id: 28, part: "PART 4", passageKey: "p4", type: "mcq",
+        q: "28. What effect did the standardisation of container sizes have?",
+        options: [
+          "A) It made containers more expensive",
+          "B) It allowed different companies' equipment to handle any container",
+          "C) It reduced the number of shipping routes",
+          "D) It slowed the growth of global trade"
+        ],
+        answer: "B"
+      },
+      {
+        id: 29, part: "PART 4", passageKey: "p4", type: "mcq",
+        q: "29. Malcolm McLean worked in the trucking industry before turning to shipping.",
+        options: ["TRUE", "FALSE", "NOT GIVEN"],
+        answer: "TRUE"
+      },
+      {
+        id: 30, part: "PART 4", passageKey: "p4", type: "mcq",
+        q: "30. The Ideal-X carried more than 500 containers on its first voyage.",
+        options: ["TRUE", "FALSE", "NOT GIVEN"],
+        answer: "FALSE"
+      },
+      {
+        id: 31, part: "PART 4", passageKey: "p4", type: "mcq",
+        q: "31. McLean personally supervised the loading of every container in Houston.",
+        options: ["TRUE", "FALSE", "NOT GIVEN"],
+        answer: "NOT GIVEN"
+      },
+
+      // PART 5 (32-35)
+      { id: 32, part: "PART 5", passageKey: "p5", type: "text", q: "32. Gap (32): ...it has no ______ unlike every other sea on Earth.", answer: ["coastline"] },
+      { id: 33, part: "PART 5", passageKey: "p5", type: "text", q: "33. Gap (33): It is named after a free-floating ______ that drifts across its surface...", answer: ["seaweed"] },
+      {
+        id: 34, part: "PART 5", passageKey: "p5", type: "mcq",
+        q: "34. What makes the Sargasso Sea unusual compared with other seas?",
+        options: [
+          "A) It has no waves",
+          "B) It has no coastline",
+          "C) It has no marine life",
+          "D) It has no tides"
+        ],
+        answer: "B"
+      },
+      {
+        id: 35, part: "PART 5", passageKey: "p5", type: "mcq",
+        q: "35. According to the passage, what remains a mystery about eels in the Sargasso Sea?",
+        options: [
+          "A) How they survive without food",
+          "B) Exactly how and where they spawn",
+          "C) Why they migrate at all",
+          "D) How long they live"
+        ],
+        answer: "B"
+      }
+    ];
+
+    const STORAGE_KEY = "multilevel_reading_1_35_v1";
+
+    let state = {
+      order: BASE_QUESTIONS.map(q => q.id),
+      currentIdx: 0,
+      answers: {},
+      shuffled: false
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.order) && parsed.order.length === BASE_QUESTIONS.length) {
+          state = {
+            order: parsed.order,
+            currentIdx: Math.min(Math.max(parsed.currentIdx || 0, 0), BASE_QUESTIONS.length - 1),
+            answers: parsed.answers || {},
+            shuffled: Boolean(parsed.shuffled)
+          };
+        }
+      } catch (_) {}
+    }
+
+    function getOrderedQuestions() {
+      const map = new Map(BASE_QUESTIONS.map(q => [q.id, q]));
+      return state.order.map(id => map.get(id)).filter(Boolean);
+    }
+
+    function extractOptionLetter(opt) {
+      const m = opt.trim().match(/^([A-J])\)/i);
+      return m ? m[1].toUpperCase() : opt.trim().toUpperCase();
+    }
+
+    function isCorrectAnswer(q, userVal) {
+      if (userVal === undefined || userVal === null || String(userVal).trim() === "") return false;
+      if (q.type === "text") {
+        const clean = String(userVal).trim().toLowerCase();
+        return q.answer.some(ans => ans.toLowerCase() === clean);
+      }
+      return String(userVal).trim().toUpperCase() === String(q.answer).trim().toUpperCase();
+    }
+
+    function renderMap(questions) {
+      const qMap = document.getElementById("qMap");
+      qMap.innerHTML = "";
+      questions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-dot";
+        if (idx === state.currentIdx) btn.classList.add("current");
+        else if (state.answers[q.id] !== undefined && String(state.answers[q.id]).trim() !== "") {
+          btn.classList.add("answered");
+        }
+        btn.textContent = q.id;
+        btn.onclick = () => {
+          state.currentIdx = idx;
+          saveState();
+          renderAll();
+        };
+        qMap.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const questions = getOrderedQuestions();
+      const q = questions[state.currentIdx];
+
+      document.getElementById("resultCard").style.display = "none";
+      document.getElementById("questionCard").style.display = "block";
+
+      document.getElementById("partBadge").textContent = q.part;
+      document.getElementById("progressLabel").textContent = `Pozitsiya ${state.currentIdx + 1} / ${questions.length} (Savol #${q.id})`;
+      document.getElementById("shuffleBtn").classList.toggle("active", state.shuffled);
+
+      const passage = PASSAGES[q.passageKey];
+      document.getElementById("passageContainer").innerHTML = passage
+        ? `<div class="passage-box"><span class="passage-title">${passage.title}</span>${passage.text}</div>`
+        : "";
+
+      document.getElementById("questionTitle").textContent = q.q;
+
+      const answerArea = document.getElementById("answerArea");
+      answerArea.innerHTML = "";
+
+      const savedVal = state.answers[q.id] || "";
+
+      if (q.type === "text") {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "text-input";
+        input.placeholder = "Javobni kiriting (1 so‘z)...";
+        input.value = savedVal;
+        input.oninput = (e) => {
+          state.answers[q.id] = e.target.value;
+          saveState();
+          renderMap(questions);
+        };
+        answerArea.appendChild(input);
+      } else {
+        const box = document.createElement("div");
+        box.className = "options";
+        q.options.forEach(opt => {
+          const val = extractOptionLetter(opt);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          if (savedVal === val) btn.classList.add("selected");
+          btn.textContent = opt;
+          btn.onclick = () => {
+            state.answers[q.id] = val;
+            saveState();
+            renderAll();
+          };
+          box.appendChild(btn);
+        });
+        answerArea.appendChild(box);
+      }
+
+      document.getElementById("prevBtn").disabled = state.currentIdx === 0;
+      document.getElementById("nextBtn").textContent =
+        state.currentIdx === questions.length - 1 ? "Yakunlash" : "Keyingi";
+
+      renderMap(questions);
+    }
+
+    function showResults() {
+      document.getElementById("questionCard").style.display = "none";
+      document.getElementById("resultCard").style.display = "block";
+
+      let score = 0;
+      const reviewContainer = document.getElementById("reviewContainer");
+      reviewContainer.innerHTML = "";
+
+      BASE_QUESTIONS.forEach(q => {
+        const userAns = state.answers[q.id] ?? "—";
+        const ok = isCorrectAnswer(q, state.answers[q.id]);
+        if (ok) score++;
+
+        const expectedLabel = q.type === "text" ? q.answer.join(" / ") : q.answer;
+        const div = document.createElement("div");
+        div.className = "review-card";
+        div.innerHTML = `
+          <div><strong>${q.q}</strong></div>
+          <div>Sizning javobingiz: <span class="${ok ? "ok" : "bad"}">${userAns}</span></div>
+          ${!ok ? `<div>To‘g‘ri javob: <span class="ok">${expectedLabel}</span></div>` : ""}
+        `;
+        reviewContainer.appendChild(div);
+      });
+
+      const pct = Math.round((score / BASE_QUESTIONS.length) * 100);
+      document.getElementById("scoreBig").textContent = `${score} / ${BASE_QUESTIONS.length} (${pct}%)`;
+
+      let comment = "Davom eting — har bir urinish natijani yaxshilaydi.";
+      if (pct >= 85) comment = "Ajoyib natija! Reading bo‘limini juda yuqori darajada bajardingiz.";
+      else if (pct >= 65) comment = "Yaxshi natija! Xato qilingan savollarni matn bilan solishtirib ko‘ring.";
+
+      document.getElementById("scoreComment").textContent = comment;
+    }
+
+    function renderAll() {
+      renderQuestion();
+    }
+
+    document.getElementById("prevBtn").onclick = () => {
+      if (state.currentIdx > 0) {
+        state.currentIdx--;
+        saveState();
+        renderAll();
+      }
+    };
+
+    document.getElementById("nextBtn").onclick = () => {
+      const questions = getOrderedQuestions();
+      if (state.currentIdx < questions.length - 1) {
+        state.currentIdx++;
+        saveState();
+        renderAll();
+      } else {
+        showResults();
+      }
+    };
+
+    document.getElementById("shuffleBtn").onclick = () => {
+      state.shuffled = !state.shuffled;
+      if (state.shuffled) {
+        const arr = [...state.order];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        state.order = arr;
+      } else {
+        state.order = BASE_QUESTIONS.map(q => q.id);
+      }
+      state.currentIdx = 0;
+      saveState();
+      renderAll();
+    };
+
+    document.getElementById("finishTopBtn").onclick = showResults;
+
+    document.getElementById("resetBtn").onclick = () => {
+      state.answers = {};
+      state.currentIdx = 0;
+      saveState();
+      renderAll();
+    };
+
+    document.getElementById("retryBtn").onclick = () => {
+      state.answers = {};
+      state.currentIdx = 0;
+      saveState();
+      renderAll();
+    };
+
+    loadState();
+    renderAll();
   </script>
 </body>
 </html>
