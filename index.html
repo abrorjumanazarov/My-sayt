@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Ilova</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: var(--tg-theme-bg-color, #ffffff);
+      color: var(--tg-theme-text-color, #000000);
+      padding: 20px;
+      text-align: center;
+    }
+    .box {
+      background: var(--tg-theme-secondary-bg-color, #f0f2f5);
+      padding: 20px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      background: var(--tg-theme-button-color, #2481cc);
+      color: var(--tg-theme-button-text-color, #ffffff);
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2 id="title">Salom!</h2>
+    <p>Sayt muvaffaqiyatli ishga tushdi.</p>
+  </div>
+  <button onclick="alert('Tugma ishladi!')">Sinab ko‘rish</button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    if (tg.initDataUnsafe?.user) {
+      document.getElementById("title").textContent =
+        "Salom, " + tg.initDataUnsafe.user.first_name + "!";
+    }
+  </script>
+</body>
+</html>
