@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multilevel Reading Mock (1–35)</title>
+  <title>Qarshiyev School — Test Platformasi</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: var(--tg-theme-bg-color, #f3f5f9);
-      --card: var(--tg-theme-secondary-bg-color, #ffffff);
-      --text: var(--tg-theme-text-color, #0f172a);
-      --hint: var(--tg-theme-hint-color, #64748b);
-      --btn: var(--tg-theme-button-color, #2481cc);
-      --btn-text: var(--tg-theme-button-text-color, #ffffff);
-      --border: rgba(100, 116, 139, 0.22);
-      --success: #16a34a;
-      --danger: #dc2626;
+      --bg: #0f172a;
+      --surface: #162033;
+      --card: #1c283d;
+      --paper: #ffffff;
+      --paper-text: #0f172a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-bright: #3b82f6;
+      --accent-yellow: #facc15;
+      --border: rgba(148, 163, 184, 0.18);
+      --ok: #22c55e;
+      --bad: #ef4444;
     }
 
     * {
@@ -28,270 +32,638 @@
     body {
       background: var(--bg);
       color: var(--text);
-      padding: 14px;
-      padding-bottom: 36px;
-      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 84px;
     }
 
-    .app {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .header-card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .header-top {
+    /* Yuqori ko'k banner */
+    .top-banner {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.35);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #1d4ed8;
+      font-weight: 900;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .user-greet {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Bosh sahifa (Testni tanlang) */
+    .section-heading {
+      font-size: 22px;
+      font-weight: 800;
       margin-bottom: 6px;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(36, 129, 204, 0.14);
-      color: var(--btn);
+    .section-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 16px;
     }
 
-    .sub-info {
-      font-size: 13px;
-      color: var(--hint);
-    }
-
-    .controls-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    .small-btn {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .small-btn.active {
-      background: rgba(36, 129, 204, 0.14);
-      border-color: var(--btn);
-      color: var(--btn);
-    }
-
-    .q-map {
+    .subjects-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      margin-top: 12px;
-    }
-
-    .q-dot {
-      padding: 6px 0;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .q-dot.answered {
-      background: rgba(36, 129, 204, 0.16);
-      border-color: var(--btn);
-      color: var(--btn);
-    }
-
-    .q-dot.current {
-      background: var(--btn);
-      color: var(--btn-text);
-      border-color: var(--btn);
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .passage-box {
-      background: rgba(100, 116, 139, 0.08);
-      border-left: 4px solid var(--btn);
-      border-radius: 12px;
-      padding: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
       margin-bottom: 14px;
-      font-size: 14.5px;
-      white-space: pre-line;
-      max-height: 290px;
-      overflow-y: auto;
     }
 
-    .passage-title {
-      font-weight: 800;
-      font-size: 15px;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .q-title {
-      font-size: 16.5px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .opt-btn {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 12px;
+    .subj-card {
+      background: var(--card);
       border: 1.5px solid var(--border);
-      background: transparent;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
       color: var(--text);
-      font-size: 14.5px;
       cursor: pointer;
       transition: 0.15s;
     }
 
-    .opt-btn.selected {
-      background: var(--btn);
-      color: var(--btn-text);
-      border-color: var(--btn);
-      font-weight: 600;
+    .subj-card.active {
+      background: var(--primary);
+      border-color: var(--primary-bright);
     }
 
-    .text-input {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: transparent;
+    .subj-icon {
+      font-size: 18px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .subj-name {
+      font-size: 14px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .subj-meta {
+      font-size: 11.5px;
+      color: rgba(248, 250, 252, 0.75);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
       color: var(--text);
-      font-size: 15px;
-      outline: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
     }
 
-    .text-input:focus {
-      border-color: var(--btn);
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary-bright);
     }
 
-    .nav-btns {
+    .test-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .test-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+      font-weight: 800;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
+      place-items: center;
+      flex-shrink: 0;
     }
 
-    .btn {
-      width: 100%;
-      padding: 13px 14px;
-      border: none;
-      border-radius: 12px;
+    .test-info {
+      flex: 1;
+    }
+
+    .test-title {
       font-size: 15px;
+      font-weight: 700;
+    }
+
+    .test-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .start-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    /* Test ishlash paneli */
+    .test-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-primary {
-      background: var(--btn);
-      color: var(--btn-text);
-    }
-
-    .btn-secondary {
-      background: rgba(100, 116, 139, 0.14);
-      color: var(--text);
-    }
-
-    .score-box {
+    .timer-box {
       text-align: center;
-      padding: 10px 0 18px;
+      flex: 1;
     }
 
-    .score-big {
-      font-size: 34px;
+    .timer-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .timer-clock {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .finish-btn {
+      background: var(--accent-yellow);
+      color: #111827;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--btn);
-      margin: 6px 0;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .review-card {
+    .sub-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Oq varaq / Savol kartochkasi */
+    .paper-card {
+      background: var(--paper);
+      color: var(--paper-text);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .passage-box {
+      background: #f1f5f9;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
       padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      white-space: pre-line;
+      max-height: 240px;
+      overflow-y: auto;
+      color: #1e293b;
+    }
+
+    .passage-title {
+      font-weight: 800;
       font-size: 14px;
+      margin-bottom: 6px;
+      display: block;
+      color: #0f172a;
     }
 
-    .ok {
-      color: var(--success);
-      font-weight: 700;
+    .q-head {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
     }
 
-    .bad {
-      color: var(--danger);
-      font-weight: 700;
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      cursor: pointer;
     }
+
+    .choice-btn.picked {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .gap-input {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #94a3b8;
+      font-size: 15px;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+
+    .step-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .step-btn {
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .step-btn.primary {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    /* Pastki doimiy Javob varaqasi tugmasi */
+    .bottom-sheet-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #0b1220;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 25;
+    }
+
+    .sheet-trigger {
+      max-width: 680px;
+      margin: 0 auto;
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Javob varaqasi modal oynasi */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 50;
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      background: #131c2e;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sheet-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sheet-body {
+      padding: 14px 16px 28px;
+      overflow-y: auto;
+    }
+
+    .sheet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .sheet-qnum {
+      width: 28px;
+      font-weight: 800;
+      color: #60a5fa;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .bubble-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .bubble {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: transparent;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bubble.active {
+      background: var(--primary-bright);
+      border-color: var(--primary-bright);
+      color: #ffffff;
+    }
+
+    .sheet-mini-input {
+      width: 150px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+    }
+
+    /* Natija sahifasi */
+    .result-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .result-score {
+      font-size: 34px;
+      font-weight: 900;
+      color: #60a5fa;
+      text-align: center;
+      margin: 8px 0;
+    }
+
+    .review-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 13.5px;
+    }
+
+    .ok { color: var(--ok); font-weight: 700; }
+    .bad { color: var(--bad); font-weight: 700; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="header-card">
-      <div class="header-top">
-        <span class="badge" id="partBadge">PART 1</span>
-        <span class="sub-info" id="progressLabel">Savol 1 / 35</span>
-      </div>
-      <div class="sub-info" id="userInfo">Multilevel Reading Mock — 35 ta savol</div>
-
-      <div class="controls-row">
-        <button class="small-btn" id="shuffleBtn" type="button">Savollarni aralashtirish</button>
-        <button class="small-btn" id="finishTopBtn" type="button">Testni yakunlash</button>
-        <button class="small-btn" id="resetBtn" type="button">Tozalash</button>
-      </div>
-
-      <div class="q-map" id="qMap"></div>
-    </div>
-
-    <div class="card" id="questionCard">
-      <div id="passageContainer"></div>
-      <div class="q-title" id="questionTitle"></div>
-      <div id="answerArea"></div>
-
-      <div class="nav-btns">
-        <button class="btn btn-secondary" id="prevBtn" type="button">Oldingi</button>
-        <button class="btn btn-primary" id="nextBtn" type="button">Keyingi</button>
+  <header class="top-banner">
+    <div class="brand-left">
+      <div class="brand-logo">Q</div>
+      <div>
+        <div class="brand-title">Qarshiyev School</div>
+        <div class="brand-sub">Ingliz tili · Reading Mock · 35 ta savol</div>
       </div>
     </div>
+    <div class="user-greet" id="userGreet">Salom,<br/>Abror!</div>
+  </header>
 
-    <div class="card" id="resultCard" style="display: none;">
-      <div class="score-box">
-        <h2>Test yakuni</h2>
-        <div class="score-big" id="scoreBig">0 / 35</div>
-        <div class="sub-info" id="scoreComment"></div>
+  <!-- 1-EKRAN: TESTNI TANLASH -->
+  <main class="wrap" id="homeView">
+    <h1 class="section-heading">Testni tanlang</h1>
+    <p class="section-desc">
+      Savollarni ishlang, javoblarni javob varaqasiga belgilang va «Yakunlash»ni bosing. Natija va xatolar tahlili darhol chiqadi.
+    </p>
+
+    <div class="subjects-grid">
+      <button class="subj-card active" type="button" onclick="selectSubject('english')">
+        <span class="subj-icon">🇬🇧</span>
+        <span class="subj-name">Ingliz tili</span>
+        <span class="subj-meta">1 ta mock · 35 savol</span>
+      </button>
+      <button class="subj-card" type="button" onclick="selectSubject('part12')">
+        <span class="subj-icon">📘</span>
+        <span class="subj-name">Part 1–2</span>
+        <span class="subj-meta">18 ta savol</span>
+      </button>
+      <button class="subj-card" type="button" onclick="selectSubject('part35')">
+        <span class="subj-icon">📗</span>
+        <span class="subj-name">Part 3–5</span>
+        <span class="subj-meta">17 ta savol</span>
+      </button>
+    </div>
+
+    <div class="filter-pills">
+      <button class="pill active" type="button">Hammasi · 35</button>
+      <button class="pill" type="button">Multilevel Mock</button>
+      <button class="pill" type="button">Reading bo‘limi</button>
+    </div>
+
+    <div class="test-item" onclick="startTest('full')">
+      <div class="test-num">1</div>
+      <div class="test-info">
+        <div class="test-title">Multilevel Reading Mock · Day 196</div>
+        <div class="test-sub">to‘liq variant · 35 savol · 60 daqiqa</div>
       </div>
-      <div id="reviewContainer"></div>
-      <button class="btn btn-primary" id="retryBtn" type="button" style="margin-top: 12px;">Qayta boshlash</button>
+      <span class="start-tag">Boshlash</span>
+    </div>
+
+    <div class="test-item" onclick="startTest('part12')">
+      <div class="test-num">2</div>
+      <div class="test-info">
+        <div class="test-title">Reading Part 1 & Part 2 (Icebergs & Plans)</div>
+        <div class="test-sub">qisqa mashq · 18 savol</div>
+      </div>
+      <span class="start-tag">Boshlash</span>
+    </div>
+
+    <div class="test-item" onclick="startTest('part35')">
+      <div class="test-num">3</div>
+      <div class="test-info">
+        <div class="test-title">Reading Part 3, 4 & 5 (Longitude, Container, Sargasso)</div>
+        <div class="test-sub">matnli tahlil · 17 savol</div>
+      </div>
+      <span class="start-tag">Boshlash</span>
+    </div>
+  </main>
+
+  <!-- 2-EKRAN: TEST ISHLASH -->
+  <section class="wrap" id="testView" style="display: none;">
+    <div class="test-toolbar">
+      <button class="icon-btn" type="button" onclick="goHome()">← Menyular</button>
+      <div class="timer-box">
+        <div class="timer-title" id="activeTestTitle">Multilevel Reading Mock</div>
+        <div class="timer-clock" id="timerClock">⏳ 59:59 qoldi</div>
+      </div>
+      <button class="finish-btn" type="button" onclick="finishTest()">Yakunlash</button>
+    </div>
+
+    <div class="sub-controls">
+      <button class="icon-btn" type="button" id="shuffleToggleBtn" onclick="toggleShuffle()">🔀 Aralashtirish</button>
+      <button class="icon-btn" type="button" onclick="clearAnswers()">🗑 Tozalash</button>
+    </div>
+
+    <div class="paper-card">
+      <div id="passageArea"></div>
+      <div class="q-head" id="qHead"></div>
+      <div id="qChoices"></div>
+
+      <div class="step-nav">
+        <button class="step-btn" type="button" id="prevStepBtn" onclick="moveStep(-1)">← Oldingi</button>
+        <button class="step-btn primary" type="button" id="nextStepBtn" onclick="moveStep(1)">Keyingi →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-EKRAN: NATIJA -->
+  <section class="wrap" id="resultView" style="display: none;">
+    <div class="result-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Test natijasi</h2>
+        <button class="icon-btn" type="button" onclick="goHome()">Menyuga qaytish</button>
+      </div>
+      <div class="result-score" id="finalScoreText">0 / 35</div>
+      <p style="text-align:center; color:var(--muted); font-size:14px;" id="finalComment"></p>
+      <div id="reviewList"></div>
+      <button class="finish-btn" type="button" style="width:100%; margin-top:16px;" onclick="restartCurrentTest()">Qayta ishlash</button>
+    </div>
+  </section>
+
+  <!-- PASTKI DOIMIY JAVOB VARAQASI PANELI -->
+  <div class="bottom-sheet-bar" id="bottomBar" style="display: none;">
+    <button class="sheet-trigger" type="button" onclick="openSheet(true)">
+      <span>📋 Javob varaqasi</span>
+      <span id="answeredCounter">0 / 35</span>
+    </button>
+  </div>
+
+  <!-- JAVOB VARAQASI MODAL OYNASI -->
+  <div class="modal-backdrop" id="sheetModal" onclick="handleBackdropClick(event)">
+    <div class="sheet-modal">
+      <div class="sheet-header">
+        <div>
+          <div style="font-weight:800; font-size:16px;">Javob varaqasi</div>
+          <div style="font-size:12.5px; color:var(--muted);" id="sheetSubCounter">0 / 35 belgilandi</div>
+        </div>
+        <button class="icon-btn" type="button" onclick="openSheet(false)">✕</button>
+      </div>
+      <div class="sheet-body" id="sheetRows"></div>
     </div>
   </div>
 
@@ -300,9 +672,9 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      const u = tg.initDataUnsafe?.user;
-      if (u?.first_name) {
-        document.getElementById("userInfo").textContent = `${u.first_name} — Multilevel Reading Mock (35 ta savol)`;
+      const firstName = tg.initDataUnsafe?.user?.first_name;
+      if (firstName) {
+        document.getElementById("userGreet").innerHTML = `Salom,<br/>${firstName}!`;
       }
     }
 
@@ -372,8 +744,7 @@ The sea's eerie stillness has also fuelled long-standing folklore, and it is som
       }
     };
 
-    const BASE_QUESTIONS = [
-      // PART 1 (1-10)
+    const ALL_QUESTIONS = [
       { id: 1, part: "PART 1", passageKey: "p1", type: "text", q: "1. Gap (1): Icebergs are enormous blocks of frozen freshwater ______ that break away from glaciers...", answer: ["ice"] },
       { id: 2, part: "PART 1", passageKey: "p1", type: "text", q: "2. Gap (2): Most icebergs form in the cold seas around the ______ and Antarctica...", answer: ["arctic"] },
       { id: 3, part: "PART 1", passageKey: "p1", type: "text", q: "3. Gap (3): ...only around one tenth of its bulk is actually visible on the ______...", answer: ["surface"] },
@@ -385,7 +756,6 @@ The sea's eerie stillness has also fuelled long-standing folklore, and it is som
       { id: 9, part: "PART 1", passageKey: "p1", type: "text", q: "9. Gap (9): Warnings from these satellites are then sent out to ______ travelling through affected waters...", answer: ["ships"] },
       { id: 10, part: "PART 1", passageKey: "p1", type: "text", q: "10. Gap (10): ...anyone crossing the cold, open ______...", answer: ["ocean"] },
 
-      // PART 2 (11-18)
       { id: 11, part: "PART 2", passageKey: "p2", type: "mcq", q: "11. You're going on a two-week cruise and want cover in case you're confined to your cabin if you fall ill.", options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], answer: "E" },
       { id: 12, part: "PART 2", passageKey: "p2", type: "mcq", q: "12. You're planning several short trips abroad this year for work and want one policy that also covers laptop theft.", options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], answer: "F" },
       { id: 13, part: "PART 2", passageKey: "p2", type: "mcq", q: "13. You're 70 years old and need cover for a medical condition you already have.", options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], answer: "C" },
@@ -395,7 +765,6 @@ The sea's eerie stillness has also fuelled long-standing folklore, and it is som
       { id: 17, part: "PART 2", passageKey: "p2", type: "mcq", q: "17. You're leaving your dog at a kennel while you travel and want cover if your flight home is delayed.", options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], answer: "H" },
       { id: 18, part: "PART 2", passageKey: "p2", type: "mcq", q: "18. You're planning to go scuba diving and mountain trekking on the same trip.", options: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], answer: "D" },
 
-      // PART 3 (19-24)
       { id: 19, part: "PART 3", passageKey: "p3", type: "mcq", q: "19. Paragraph I — Choose the correct heading (A–H):", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "A" },
       { id: 20, part: "PART 3", passageKey: "p3", type: "mcq", q: "20. Paragraph II — Choose the correct heading (A–H):", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "E" },
       { id: 21, part: "PART 3", passageKey: "p3", type: "mcq", q: "21. Paragraph III — Choose the correct heading (A–H):", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "B" },
@@ -403,320 +772,341 @@ The sea's eerie stillness has also fuelled long-standing folklore, and it is som
       { id: 23, part: "PART 3", passageKey: "p3", type: "mcq", q: "23. Paragraph V — Choose the correct heading (A–H):", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "D" },
       { id: 24, part: "PART 3", passageKey: "p3", type: "mcq", q: "24. Paragraph VI — Choose the correct heading (A–H):", options: ["A", "B", "C", "D", "E", "F", "G", "H"], answer: "F" },
 
-      // PART 4 (25-31)
-      {
-        id: 25, part: "PART 4", passageKey: "p4", type: "mcq",
-        q: "25. Before containerisation, what was a major disadvantage of loading cargo piece by piece?",
-        options: [
-          "A) It required no dockworkers",
-          "B) Ships often spent as long in port as at sea",
-          "C) It made cargo cheaper to insure",
-          "D) It only worked for perishable goods"
-        ],
-        answer: "B"
-      },
-      {
-        id: 26, part: "PART 4", passageKey: "p4", type: "mcq",
-        q: "26. What was significant about the Ideal-X voyage in 1956?",
-        options: [
-          "A) It carried the first standardised shipping containers by sea",
-          "B) It was the fastest ship of its era",
-          "C) It introduced refrigerated cargo",
-          "D) It was the first ship built specifically for oil"
-        ],
-        answer: "A"
-      },
-      {
-        id: 27, part: "PART 4", passageKey: "p4", type: "mcq",
-        q: "27. How did dockworkers' unions initially react to containerisation?",
-        options: [
-          "A) They welcomed it enthusiastically",
-          "B) They were largely indifferent",
-          "C) They were hostile, fearing job losses",
-          "D) They demanded higher container fees"
-        ],
-        answer: "C"
-      },
-      {
-        id: 28, part: "PART 4", passageKey: "p4", type: "mcq",
-        q: "28. What effect did the standardisation of container sizes have?",
-        options: [
-          "A) It made containers more expensive",
-          "B) It allowed different companies' equipment to handle any container",
-          "C) It reduced the number of shipping routes",
-          "D) It slowed the growth of global trade"
-        ],
-        answer: "B"
-      },
-      {
-        id: 29, part: "PART 4", passageKey: "p4", type: "mcq",
-        q: "29. Malcolm McLean worked in the trucking industry before turning to shipping.",
-        options: ["TRUE", "FALSE", "NOT GIVEN"],
-        answer: "TRUE"
-      },
-      {
-        id: 30, part: "PART 4", passageKey: "p4", type: "mcq",
-        q: "30. The Ideal-X carried more than 500 containers on its first voyage.",
-        options: ["TRUE", "FALSE", "NOT GIVEN"],
-        answer: "FALSE"
-      },
-      {
-        id: 31, part: "PART 4", passageKey: "p4", type: "mcq",
-        q: "31. McLean personally supervised the loading of every container in Houston.",
-        options: ["TRUE", "FALSE", "NOT GIVEN"],
-        answer: "NOT GIVEN"
-      },
+      { id: 25, part: "PART 4", passageKey: "p4", type: "mcq", q: "25. Before containerisation, what was a major disadvantage of loading cargo piece by piece?", options: ["A) It required no dockworkers", "B) Ships often spent as long in port as at sea", "C) It made cargo cheaper to insure", "D) It only worked for perishable goods"], answer: "B" },
+      { id: 26, part: "PART 4", passageKey: "p4", type: "mcq", q: "26. What was significant about the Ideal-X voyage in 1956?", options: ["A) It carried the first standardised shipping containers by sea", "B) It was the fastest ship of its era", "C) It introduced refrigerated cargo", "D) It was the first ship built specifically for oil"], answer: "A" },
+      { id: 27, part: "PART 4", passageKey: "p4", type: "mcq", q: "27. How did dockworkers' unions initially react to containerisation?", options: ["A) They welcomed it enthusiastically", "B) They were largely indifferent", "C) They were hostile, fearing job losses", "D) They demanded higher container fees"], answer: "C" },
+      { id: 28, part: "PART 4", passageKey: "p4", type: "mcq", q: "28. What effect did the standardisation of container sizes have?", options: ["A) It made containers more expensive", "B) It allowed different companies' equipment to handle any container", "C) It reduced the number of shipping routes", "D) It slowed the growth of global trade"], answer: "B" },
+      { id: 29, part: "PART 4", passageKey: "p4", type: "mcq", q: "29. Malcolm McLean worked in the trucking industry before turning to shipping.", options: ["TRUE", "FALSE", "NOT GIVEN"], answer: "TRUE" },
+      { id: 30, part: "PART 4", passageKey: "p4", type: "mcq", q: "30. The Ideal-X carried more than 500 containers on its first voyage.", options: ["TRUE", "FALSE", "NOT GIVEN"], answer: "FALSE" },
+      { id: 31, part: "PART 4", passageKey: "p4", type: "mcq", q: "31. McLean personally supervised the loading of every container in Houston.", options: ["TRUE", "FALSE", "NOT GIVEN"], answer: "NOT GIVEN" },
 
-      // PART 5 (32-35)
       { id: 32, part: "PART 5", passageKey: "p5", type: "text", q: "32. Gap (32): ...it has no ______ unlike every other sea on Earth.", answer: ["coastline"] },
       { id: 33, part: "PART 5", passageKey: "p5", type: "text", q: "33. Gap (33): It is named after a free-floating ______ that drifts across its surface...", answer: ["seaweed"] },
-      {
-        id: 34, part: "PART 5", passageKey: "p5", type: "mcq",
-        q: "34. What makes the Sargasso Sea unusual compared with other seas?",
-        options: [
-          "A) It has no waves",
-          "B) It has no coastline",
-          "C) It has no marine life",
-          "D) It has no tides"
-        ],
-        answer: "B"
-      },
-      {
-        id: 35, part: "PART 5", passageKey: "p5", type: "mcq",
-        q: "35. According to the passage, what remains a mystery about eels in the Sargasso Sea?",
-        options: [
-          "A) How they survive without food",
-          "B) Exactly how and where they spawn",
-          "C) Why they migrate at all",
-          "D) How long they live"
-        ],
-        answer: "B"
-      }
+      { id: 34, part: "PART 5", passageKey: "p5", type: "mcq", q: "34. What makes the Sargasso Sea unusual compared with other seas?", options: ["A) It has no waves", "B) It has no coastline", "C) It has no marine life", "D) It has no tides"], answer: "B" },
+      { id: 35, part: "PART 5", passageKey: "p5", type: "mcq", q: "35. According to the passage, what remains a mystery about eels in the Sargasso Sea?", options: ["A) How they survive without food", "B) Exactly how and where they spawn", "C) Why they migrate at all", "D) How long they live"], answer: "B" }
     ];
 
-    const STORAGE_KEY = "multilevel_reading_1_35_v1";
-
-    let state = {
-      order: BASE_QUESTIONS.map(q => q.id),
-      currentIdx: 0,
+    const STORAGE_KEY = "qarshiyev_reading_v2";
+    let session = {
+      mode: "full",
+      order: ALL_QUESTIONS.map(q => q.id),
+      step: 0,
       answers: {},
-      shuffled: false
+      shuffled: false,
+      secondsLeft: 3600
     };
+    let timerInterval = null;
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveSession() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
     }
 
-    function loadState() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
+    function loadSession() {
       try {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed.order) && parsed.order.length === BASE_QUESTIONS.length) {
-          state = {
-            order: parsed.order,
-            currentIdx: Math.min(Math.max(parsed.currentIdx || 0, 0), BASE_QUESTIONS.length - 1),
-            answers: parsed.answers || {},
-            shuffled: Boolean(parsed.shuffled)
-          };
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (raw && Array.isArray(raw.order)) {
+          session = { ...session, ...raw };
         }
       } catch (_) {}
     }
 
-    function getOrderedQuestions() {
-      const map = new Map(BASE_QUESTIONS.map(q => [q.id, q]));
-      return state.order.map(id => map.get(id)).filter(Boolean);
+    function getQuestionsByMode(mode) {
+      if (mode === "part12") return ALL_QUESTIONS.filter(q => q.id <= 18);
+      if (mode === "part35") return ALL_QUESTIONS.filter(q => q.id >= 19);
+      return ALL_QUESTIONS;
     }
 
-    function extractOptionLetter(opt) {
+    function getOrderedList() {
+      const base = getQuestionsByMode(session.mode);
+      const map = new Map(base.map(q => [q.id, q]));
+      const ordered = session.order.map(id => map.get(id)).filter(Boolean);
+      return ordered.length === base.length ? ordered : base;
+    }
+
+    function selectSubject(key) {
+      if (key === "part12") startTest("part12");
+      else if (key === "part35") startTest("part35");
+      else startTest("full");
+    }
+
+    function startTest(mode) {
+      const base = getQuestionsByMode(mode);
+      session.mode = mode;
+      session.order = base.map(q => q.id);
+      session.step = 0;
+      session.shuffled = false;
+      session.secondsLeft = mode === "full" ? 3600 : 1800;
+      saveSession();
+      showTestScreen();
+    }
+
+    function showTestScreen() {
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("resultView").style.display = "none";
+      document.getElementById("testView").style.display = "block";
+      document.getElementById("bottomBar").style.display = "block";
+
+      const titles = {
+        full: "Multilevel Reading Mock · Day 196",
+        part12: "Reading Part 1 & Part 2",
+        part35: "Reading Part 3, 4 & 5"
+      };
+      document.getElementById("activeTestTitle").textContent = titles[session.mode] || "Reading Mock";
+      startTimer();
+      renderTestScreen();
+    }
+
+    function goHome() {
+      clearInterval(timerInterval);
+      document.getElementById("testView").style.display = "none";
+      document.getElementById("resultView").style.display = "none";
+      document.getElementById("bottomBar").style.display = "none";
+      document.getElementById("homeView").style.display = "block";
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateClockText();
+      timerInterval = setInterval(() => {
+        if (session.secondsLeft > 0) {
+          session.secondsLeft--;
+          updateClockText();
+          if (session.secondsLeft % 5 === 0) saveSession();
+        } else {
+          clearInterval(timerInterval);
+          finishTest();
+        }
+      }, 1000);
+    }
+
+    function updateClockText() {
+      const m = Math.floor(session.secondsLeft / 60);
+      const s = session.secondsLeft % 60;
+      document.getElementById("timerClock").textContent =
+        `⏳ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")} qoldi`;
+    }
+
+    function extractVal(opt) {
       const m = opt.trim().match(/^([A-J])\)/i);
       return m ? m[1].toUpperCase() : opt.trim().toUpperCase();
     }
 
-    function isCorrectAnswer(q, userVal) {
-      if (userVal === undefined || userVal === null || String(userVal).trim() === "") return false;
-      if (q.type === "text") {
-        const clean = String(userVal).trim().toLowerCase();
-        return q.answer.some(ans => ans.toLowerCase() === clean);
-      }
-      return String(userVal).trim().toUpperCase() === String(q.answer).trim().toUpperCase();
+    function countAnswered(list) {
+      return list.filter(q => session.answers[q.id] && String(session.answers[q.id]).trim() !== "").length;
     }
 
-    function renderMap(questions) {
-      const qMap = document.getElementById("qMap");
-      qMap.innerHTML = "";
-      questions.forEach((q, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "q-dot";
-        if (idx === state.currentIdx) btn.classList.add("current");
-        else if (state.answers[q.id] !== undefined && String(state.answers[q.id]).trim() !== "") {
-          btn.classList.add("answered");
-        }
-        btn.textContent = q.id;
-        btn.onclick = () => {
-          state.currentIdx = idx;
-          saveState();
-          renderAll();
-        };
-        qMap.appendChild(btn);
-      });
-    }
-
-    function renderQuestion() {
-      const questions = getOrderedQuestions();
-      const q = questions[state.currentIdx];
-
-      document.getElementById("resultCard").style.display = "none";
-      document.getElementById("questionCard").style.display = "block";
-
-      document.getElementById("partBadge").textContent = q.part;
-      document.getElementById("progressLabel").textContent = `Pozitsiya ${state.currentIdx + 1} / ${questions.length} (Savol #${q.id})`;
-      document.getElementById("shuffleBtn").classList.toggle("active", state.shuffled);
-
+    function renderTestScreen() {
+      const list = getOrderedList();
+      const q = list[session.step] || list[0];
       const passage = PASSAGES[q.passageKey];
-      document.getElementById("passageContainer").innerHTML = passage
+
+      document.getElementById("shuffleToggleBtn").style.borderColor = session.shuffled ? "#3b82f6" : "";
+      document.getElementById("passageArea").innerHTML = passage
         ? `<div class="passage-box"><span class="passage-title">${passage.title}</span>${passage.text}</div>`
         : "";
 
-      document.getElementById("questionTitle").textContent = q.q;
+      document.getElementById("qHead").textContent = `${q.q} (${session.step + 1}/${list.length})`;
 
-      const answerArea = document.getElementById("answerArea");
-      answerArea.innerHTML = "";
-
-      const savedVal = state.answers[q.id] || "";
+      const choicesDiv = document.getElementById("qChoices");
+      choicesDiv.innerHTML = "";
+      const currentAns = session.answers[q.id] || "";
 
       if (q.type === "text") {
-        const input = document.createElement("input");
-        input.type = "text";
-        input.className = "text-input";
-        input.placeholder = "Javobni kiriting (1 so‘z)...";
-        input.value = savedVal;
-        input.oninput = (e) => {
-          state.answers[q.id] = e.target.value;
-          saveState();
-          renderMap(questions);
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "gap-input";
+        inp.placeholder = "Javobni yozing...";
+        inp.value = currentAns;
+        inp.oninput = (e) => {
+          session.answers[q.id] = e.target.value;
+          saveSession();
+          updateCounters(list);
         };
-        answerArea.appendChild(input);
+        choicesDiv.appendChild(inp);
       } else {
-        const box = document.createElement("div");
-        box.className = "options";
         q.options.forEach(opt => {
-          const val = extractOptionLetter(opt);
+          const val = extractVal(opt);
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "opt-btn";
-          if (savedVal === val) btn.classList.add("selected");
+          btn.className = "choice-btn" + (currentAns === val ? " picked" : "");
           btn.textContent = opt;
           btn.onclick = () => {
-            state.answers[q.id] = val;
-            saveState();
-            renderAll();
+            session.answers[q.id] = val;
+            saveSession();
+            renderTestScreen();
           };
-          box.appendChild(btn);
+          choicesDiv.appendChild(btn);
         });
-        answerArea.appendChild(box);
       }
 
-      document.getElementById("prevBtn").disabled = state.currentIdx === 0;
-      document.getElementById("nextBtn").textContent =
-        state.currentIdx === questions.length - 1 ? "Yakunlash" : "Keyingi";
+      document.getElementById("prevStepBtn").disabled = session.step === 0;
+      document.getElementById("nextStepBtn").textContent =
+        session.step === list.length - 1 ? "Javob varaqasi →" : "Keyingi →";
 
-      renderMap(questions);
+      updateCounters(list);
+      renderSheetRows(list);
     }
 
-    function showResults() {
-      document.getElementById("questionCard").style.display = "none";
-      document.getElementById("resultCard").style.display = "block";
-
-      let score = 0;
-      const reviewContainer = document.getElementById("reviewContainer");
-      reviewContainer.innerHTML = "";
-
-      BASE_QUESTIONS.forEach(q => {
-        const userAns = state.answers[q.id] ?? "—";
-        const ok = isCorrectAnswer(q, state.answers[q.id]);
-        if (ok) score++;
-
-        const expectedLabel = q.type === "text" ? q.answer.join(" / ") : q.answer;
-        const div = document.createElement("div");
-        div.className = "review-card";
-        div.innerHTML = `
-          <div><strong>${q.q}</strong></div>
-          <div>Sizning javobingiz: <span class="${ok ? "ok" : "bad"}">${userAns}</span></div>
-          ${!ok ? `<div>To‘g‘ri javob: <span class="ok">${expectedLabel}</span></div>` : ""}
-        `;
-        reviewContainer.appendChild(div);
-      });
-
-      const pct = Math.round((score / BASE_QUESTIONS.length) * 100);
-      document.getElementById("scoreBig").textContent = `${score} / ${BASE_QUESTIONS.length} (${pct}%)`;
-
-      let comment = "Davom eting — har bir urinish natijani yaxshilaydi.";
-      if (pct >= 85) comment = "Ajoyib natija! Reading bo‘limini juda yuqori darajada bajardingiz.";
-      else if (pct >= 65) comment = "Yaxshi natija! Xato qilingan savollarni matn bilan solishtirib ko‘ring.";
-
-      document.getElementById("scoreComment").textContent = comment;
+    function updateCounters(list) {
+      const done = countAnswered(list);
+      document.getElementById("answeredCounter").textContent = `${done} / ${list.length}`;
+      document.getElementById("sheetSubCounter").textContent = `${done} / ${list.length} belgilandi`;
     }
 
-    function renderAll() {
-      renderQuestion();
-    }
-
-    document.getElementById("prevBtn").onclick = () => {
-      if (state.currentIdx > 0) {
-        state.currentIdx--;
-        saveState();
-        renderAll();
+    function moveStep(delta) {
+      const list = getOrderedList();
+      if (delta > 0 && session.step === list.length - 1) {
+        openSheet(true);
+        return;
       }
-    };
+      session.step = Math.min(Math.max(session.step + delta, 0), list.length - 1);
+      saveSession();
+      renderTestScreen();
+    }
 
-    document.getElementById("nextBtn").onclick = () => {
-      const questions = getOrderedQuestions();
-      if (state.currentIdx < questions.length - 1) {
-        state.currentIdx++;
-        saveState();
-        renderAll();
-      } else {
-        showResults();
-      }
-    };
-
-    document.getElementById("shuffleBtn").onclick = () => {
-      state.shuffled = !state.shuffled;
-      if (state.shuffled) {
-        const arr = [...state.order];
+    function toggleShuffle() {
+      const base = getQuestionsByMode(session.mode);
+      session.shuffled = !session.shuffled;
+      if (session.shuffled) {
+        const arr = base.map(q => q.id);
         for (let i = arr.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [arr[i], arr[j]] = [arr[j], arr[i]];
         }
-        state.order = arr;
+        session.order = arr;
       } else {
-        state.order = BASE_QUESTIONS.map(q => q.id);
+        session.order = base.map(q => q.id);
       }
-      state.currentIdx = 0;
-      saveState();
-      renderAll();
-    };
+      session.step = 0;
+      saveSession();
+      renderTestScreen();
+    }
 
-    document.getElementById("finishTopBtn").onclick = showResults;
+    function clearAnswers() {
+      const list = getOrderedList();
+      list.forEach(q => delete session.answers[q.id]);
+      session.step = 0;
+      saveSession();
+      renderTestScreen();
+    }
 
-    document.getElementById("resetBtn").onclick = () => {
-      state.answers = {};
-      state.currentIdx = 0;
-      saveState();
-      renderAll();
-    };
+    function openSheet(show) {
+      document.getElementById("sheetModal").classList.toggle("open", show);
+    }
 
-    document.getElementById("retryBtn").onclick = () => {
-      state.answers = {};
-      state.currentIdx = 0;
-      saveState();
-      renderAll();
-    };
+    function handleBackdropClick(e) {
+      if (e.target.id === "sheetModal") openSheet(false);
+    }
 
-    loadState();
-    renderAll();
+    function renderSheetRows(list) {
+      const container = document.getElementById("sheetRows");
+      container.innerHTML = "";
+
+      const sortedById = [...list].sort((a, b) => a.id - b.id);
+      sortedById.forEach(q => {
+        const row = document.createElement("div");
+        row.className = "sheet-row";
+
+        const numEl = document.createElement("div");
+        numEl.className = "sheet-qnum";
+        numEl.textContent = q.id;
+        numEl.style.cursor = "pointer";
+        numEl.onclick = () => {
+          const idx = list.findIndex(item => item.id === q.id);
+          if (idx >= 0) {
+            session.step = idx;
+            saveSession();
+            openSheet(false);
+            renderTestScreen();
+          }
+        };
+
+        row.appendChild(numEl);
+
+        const saved = session.answers[q.id] || "";
+        if (q.type === "text") {
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.className = "sheet-mini-input";
+          inp.placeholder = "Javob...";
+          inp.value = saved;
+          inp.oninput = (e) => {
+            session.answers[q.id] = e.target.value;
+            saveSession();
+            updateCounters(list);
+            if (list[session.step]?.id === q.id) renderTestScreen();
+          };
+          row.appendChild(inp);
+        } else {
+          const grp = document.createElement("div");
+          grp.className = "bubble-group";
+          q.options.forEach(opt => {
+            const val = extractVal(opt);
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "bubble" + (saved === val ? " active" : "");
+            b.textContent = val;
+            b.onclick = () => {
+              session.answers[q.id] = saved === val ? "" : val;
+              saveSession();
+              renderTestScreen();
+            };
+            grp.appendChild(b);
+          });
+          row.appendChild(grp);
+        }
+
+        container.appendChild(row);
+      });
+    }
+
+    function checkItem(q, val) {
+      if (!val || String(val).trim() === "") return false;
+      if (q.type === "text") {
+        return q.answer.some(a => a.toLowerCase() === String(val).trim().toLowerCase());
+      }
+      return String(val).trim().toUpperCase() === String(q.answer).trim().toUpperCase();
+    }
+
+    function finishTest() {
+      clearInterval(timerInterval);
+      openSheet(false);
+      document.getElementById("testView").style.display = "none";
+      document.getElementById("bottomBar").style.display = "none";
+      document.getElementById("resultView").style.display = "block";
+
+      const list = [...getOrderedList()].sort((a, b) => a.id - b.id);
+      let correctCount = 0;
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+
+      list.forEach(q => {
+        const userAns = session.answers[q.id] || "—";
+        const ok = checkItem(q, session.answers[q.id]);
+        if (ok) correctCount++;
+
+        const rightText = q.type === "text" ? q.answer.join(" / ") : q.answer;
+        const div = document.createElement("div");
+        div.className = "review-row";
+        div.innerHTML = `
+          <div><strong>${q.q}</strong></div>
+          <div>Sizning javobingiz: <span class="${ok ? "ok" : "bad"}">${userAns}</span></div>
+          ${!ok ? `<div>To‘g‘ri javob: <span class="ok">${rightText}</span></div>` : ""}
+        `;
+        reviewList.appendChild(div);
+      });
+
+      const pct = Math.round((correctCount / list.length) * 100);
+      document.getElementById("finalScoreText").textContent = `${correctCount} / ${list.length} (${pct}%)`;
+      document.getElementById("finalComment").textContent =
+        pct >= 80 ? "Ajoyib natija!" : pct >= 55 ? "Yaxshi natija, xatolarni ko‘rib chiqing." : "Yana bir bor sinab ko‘ring.";
+    }
+
+    function restartCurrentTest() {
+      startTest(session.mode);
+    }
+
+    loadSession();
   </script>
 </body>
 </html>
